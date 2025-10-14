@@ -24,6 +24,26 @@ app.get("/", (req, res) => {
   // });
 });
 
+app.post("/user/login/", (req, res) => {
+  const { id, pwd } = req.body;
+  connection.query(
+    `SELECT * FROM couplechat_user WHERE id="${id}"`,
+    (error, rows) => {
+      if (error) {
+        return res.status(400).json({ ok: false, message: "Email not found" });
+      }
+      const userInfo = rows[0];
+      if (userInfo?.pwd == pwd) {
+        return res.status(200).json({ ok: true, message: "Success", userInfo });
+      } else {
+        return res
+          .status(400)
+          .json({ ok: false, message: "Password different" });
+      }
+    }
+  );
+});
+
 app.post("/user/create/", (req, res) => {
   const { id, pwd } = req.body;
   connection.query(
